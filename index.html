@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CodeKids Africa</title>
+  <meta name="description" content="CodeKids Africa teaches children web design and development through simple, beginner-friendly online classes." />
+  <style>
+    :root {
+      --blue: #0b5ed7;
+      --orange: #ff9800;
+      --green: #169c5a;
+      --dark: #132238;
+      --light: #f7fafc;
+      --text: #223047;
+      --white: #ffffff;
+      --shadow: 0 12px 30px rgba(11, 94, 215, 0.12);
+      --radius: 22px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: linear-gradient(180deg, #ffffff 0%, #f7fbff 100%);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    .container {
+      width: min(1120px, 92%);
+      margin: 0 auto;
+    }
+
+    .topbar {
+      padding: 22px 0;
+      background: rgba(255, 255, 255, 0.9);
+      position: sticky;
+      top: 0;
+      backdrop-filter: blur(10px);
+      z-index: 100;
+      border-bottom: 1px solid rgba(19, 34, 56, 0.06);
+    }
+
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .logo {
+      font-size: 1.9rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+    }
+
+    .logo .code { color: var(--blue); }
+    .logo .kids { color: var(--orange); }
+    .logo .africa {
+      color: var(--green);
+      display: block;
+      font-size: 0.95rem;
+      letter-spacing: 0.25em;
+      margin-top: -4px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 24px;
+      align-items: center;
+      font-weight: 600;
+      color: var(--dark);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px 24px;
+      border-radius: 999px;
+      font-weight: 700;
+      transition: 0.25s ease;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--blue), #2563eb);
+      color: var(--white);
+      box-shadow: var(--shadow);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-secondary {
+      border: 2px solid rgba(11, 94, 215, 0.14);
+      color: var(--blue);
+      background: var(--white);
+    }
+
+    .hero {
+      padding: 72px 0 48px;
+    }
+
+    .hero-wrap {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 42px;
+      align-items: center;
+    }
+
+    .tag {
+      display: inline-block;
+      background: rgba(255, 152, 0, 0.12);
+      color: #a85c00;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-weight: 700;
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      font-size: clamp(2.6rem, 5vw, 4.4rem);
+      line-height: 1.05;
+      letter-spacing: -0.05em;
+      color: var(--dark);
+      margin-bottom: 18px;
+    }
+
+    .hero p {
+      font-size: 1.1rem;
+      max-width: 620px;
+      margin-bottom: 26px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 26px;
+    }
+
+    .mini-points {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      color: #35506f;
+      font-weight: 600;
+    }
+
+    .mini-points span::before {
+      content: "✔ ";
+      color: var(--green);
+      font-weight: 800;
+    }
+
+    .hero-card {
+      background: var(--white);
+      border-radius: 30px;
+      box-shadow: var(--shadow);
+      padding: 24px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-card::after {
+      content: "";
+      position: absolute;
+      inset: auto -40px -40px auto;
+      width: 180px;
+      height: 180px;
+      background: radial-gradient(circle, rgba(255, 152, 0, 0.28), transparent 70%);
+    }
+
+    .hero-image {
+      border-radius: 22px;
+      overflow: hidden;
+      background: #eaf3ff;
+      min-height: 420px;
+    }
+
+    .hero-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .floating-card {
+      margin-top: 18px;
+      background: linear-gradient(135deg, #ffffff, #f4f9ff);
+      border: 1px solid rgba(11, 94, 215, 0.08);
+      border-radius: 18px;
+      padding: 18px;
+    }
+
+    .floating-card h3 {
+      color: var(--dark);
+      margin-bottom: 10px;
+      font-size: 1.15rem;
+    }
+
+    .floating-card ul {
+      list-style: none;
+      display: grid;
+      gap: 8px;
+    }
+
+    .floating-card li::before {
+      content: "• ";
+      color: var(--orange);
+      font-weight: 800;
+    }
+
+    section {
+      padding: 34px 0;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 28px;
+    }
+
+    .section-title h2 {
+      font-size: clamp(2rem, 4vw, 3rem);
+      color: var(--dark);
+      margin-bottom: 10px;
+    }
+
+    .section-title p {
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .card {
+      background: var(--white);
+      padding: 26px;
+      border-radius: var(--radius);
+      box-shadow: 0 10px 24px rgba(19, 34, 56, 0.07);
+      border: 1px solid rgba(19, 34, 56, 0.05);
+    }
+
+    .card h3 {
+      margin-bottom: 10px;
+      color: var(--dark);
+    }
+
+    .highlight {
+      background: linear-gradient(135deg, #f7fbff, #ffffff);
+      border: 1px solid rgba(22, 156, 90, 0.12);
+    }
+
+    .cta {
+      padding: 70px 0 80px;
+    }
+
+    .cta-box {
+      background: linear-gradient(135deg, #0d4fb6, #0b5ed7 55%, #1aa366);
+      color: var(--white);
+      border-radius: 34px;
+      padding: 42px 32px;
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+
+    .cta-box h2 {
+      font-size: clamp(2rem, 4vw, 3rem);
+      margin-bottom: 12px;
+    }
+
+    .cta-box p {
+      max-width: 780px;
+      margin: 0 auto 24px;
+      color: rgba(255, 255, 255, 0.92);
+    }
+
+    .cta-box .btn-primary {
+      background: var(--orange);
+      color: var(--dark);
+      box-shadow: none;
+    }
+
+    footer {
+      padding: 26px 0 40px;
+      text-align: center;
+      color: #566b84;
+      font-size: 0.96rem;
+    }
+
+    @media (max-width: 900px) {
+      .hero-wrap,
+      .grid-3 {
+        grid-template-columns: 1fr;
+      }
+
+      .nav {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .nav-links {
+        flex-wrap: wrap;
+      }
+
+      .hero {
+        padding-top: 42px;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .btn {
+        width: 100%;
+      }
+
+      .hero-actions {
+        flex-direction: column;
+      }
+
+      .nav-links {
+        gap: 14px;
+      }
+
+      .hero-card {
+        padding: 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container nav">
+      <a href="#home" class="logo" aria-label="CodeKids Africa home">
+        <span class="code">Code</span><span class="kids">Kids</span>
+        <span class="africa">AFRICA</span>
+      </a>
+
+      <nav class="nav-links">
+        <a href="#about">About</a>
+        <a href="#program">Program</a>
+        <a href="#register">Register</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero-wrap">
+        <div>
+          <div class="tag">Beginner-friendly online coding classes</div>
+          <h1>Teach your child how to build websites.</h1>
+          <p>
+            CodeKids Africa helps children learn web design and development in a simple,
+            exciting, and supportive way. We start with the basics and guide every student
+            step by step.
+          </p>
+
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="https://docs.google.com/forms/d/e/1FAIpQLSfUoydmMpwIYyOc12C6w5BAEcSX4Bom1QdfUY3Qe_sEhcbpYg/viewform?usp=publish-editor" target="_blank" rel="noopener noreferrer">Register on Google Form</a>
+            <a class="btn btn-secondary" href="#program">See Program Details</a>
+          </div>
+
+          <div class="mini-points">
+            <span>Ages 10–18</span>
+            <span>Live online classes</span>
+            <span>Small groups</span>
+            <span>Certificate after completion</span>
+          </div>
+        </div>
+
+        <div class="hero-card">
+          <div class="hero-image">
+            <img src="ChatGPT Image Mar 10, 2026, 09_03_39 PM.png" alt="African child learning coding on a computer" />
+          </div>
+          <div class="floating-card">
+            <h3>What students will learn</h3>
+            <ul>
+              <li>HTML basics</li>
+              <li>CSS design</li>
+              <li>How to build real webpages</li>
+              <li>How to create a simple website project</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="container">
+        <div class="section-title">
+          <h2>Why parents choose CodeKids Africa</h2>
+          <p>
+            We focus on practical digital skills, simple teaching, and real results students can show.
+          </p>
+        </div>
+
+        <div class="grid-3">
+          <div class="card">
+            <h3>Simple for beginners</h3>
+            <p>
+              We teach in a clear and friendly way so children can understand coding without feeling overwhelmed.
+            </p>
+          </div>
+
+          <div class="card highlight">
+            <h3>Real website projects</h3>
+            <p>
+              Students do not just watch. They build real pages and learn by creating something they can be proud of.
+            </p>
+          </div>
+
+          <div class="card">
+            <h3>Future-ready skills</h3>
+            <p>
+              Web design helps children grow creativity, confidence, logical thinking, and digital understanding.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="program">
+      <div class="container">
+        <div class="section-title">
+          <h2>Young Web Creators Program</h2>
+          <p>
+            A structured beginner course for children who want to start learning web design and development.
+          </p>
+        </div>
+
+        <div class="grid-3">
+          <div class="card">
+            <h3>Program details</h3>
+            <p><strong>Ages:</strong> 10–18</p>
+            <p><strong>Duration:</strong> 12 weeks</p>
+            <p><strong>Format:</strong> Live online lessons</p>
+            <p><strong>Level:</strong> Beginner friendly</p>
+          </div>
+
+          <div class="card">
+            <h3>Students learn</h3>
+            <p>Website structure with HTML</p>
+            <p>Styling with CSS</p>
+            <p>How webpages are designed</p>
+            <p>How to create a final website project</p>
+          </div>
+
+          <div class="card">
+            <h3>Included</h3>
+            <p>Step-by-step lessons</p>
+            <p>Instructor support</p>
+            <p>Small class groups</p>
+            <p>Certificate after completion</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta" id="register">
+      <div class="container">
+        <div class="cta-box">
+          <h2>Ready to register your child?</h2>
+          <p>
+            Fill in the parent and student details using our Google Form. Once submitted,
+            we can contact you with the next steps and class information.
+          </p>
+          <a class="btn btn-primary" href="https://docs.google.com/forms/d/e/1FAIpQLSfUoydmMpwIYyOc12C6w5BAEcSX4Bom1QdfUY3Qe_sEhcbpYg/viewform?usp=publish-editor" target="_blank" rel="noopener noreferrer">Open Registration Form</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p><strong>CodeKids Africa</strong> — Learn • Create • Build</p>
+    </div>
+  </footer>
+</body>
+</html>
